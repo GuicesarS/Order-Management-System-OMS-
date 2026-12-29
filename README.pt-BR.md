@@ -163,14 +163,14 @@ Fluxo:
 Authorization: Bearer {token}
 ```
 
-**Não existe endpoint público de autocadastro.** Novos usuários são criados por um `Admin` autenticado via `POST /api/User`. Somente no ambiente `Development`, um usuário Admin de seed é criado automaticamente na primeira execução:
+**Não existe endpoint público de autocadastro.** Novos usuários são criados por um `Admin` autenticado via `POST /api/User`. O primeiro Admin é criado na inicialização a partir das configurações `SeedAdmin:Email` e `SeedAdmin:Password`, se o banco não tiver usuários. Em `Development`, os valores padrão são:
 
 ```
 email: admin@admin.com
 senha: 123456
 ```
 
-⚠️ Em qualquer outro ambiente nenhum usuário é criado, então o primeiro `Admin` precisa ser criado diretamente no banco.
+⚠️ Esses valores são apenas para desenvolvimento local. Em qualquer outro ambiente, defina `SeedAdmin__Email` e `SeedAdmin__Password` como variáveis de ambiente; sem elas, nenhum usuário é criado.
 
 ---
 
@@ -230,7 +230,7 @@ Os pedidos seguem um fluxo de status real imposto pelo domínio: `Pending → Pa
 
 # 🧪 Testes Automatizados
 
-O projeto possui **167 testes unitários automatizados**, cobrindo as entidades de domínio e os services de aplicação (a máquina de estados do `Order` é a parte mais testada do código).
+O projeto possui **167 testes unitários** e **12 testes de integração**. Os unitários cobrem as entidades de domínio e os services de aplicação (a máquina de estados do `Order` é a parte mais testada do código).
 
 Ferramentas:
 
@@ -239,7 +239,7 @@ Ferramentas:
 - Moq
 - Coverlet
 
-A cobertura de testes é monitorada continuamente pelo **SonarCloud**. Atualmente não há testes de integração (sem `WebApplicationFactory`/testes ponta a ponta).
+A cobertura de testes é monitorada continuamente pelo **SonarCloud**. Os testes de integração iniciam a API real com `WebApplicationFactory` e um banco SQLite em memória, e cobrem login, acesso por papel e criação de pedidos. As migrations do SQL Server não são cobertas.
 
 ---
 

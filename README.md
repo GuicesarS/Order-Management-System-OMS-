@@ -163,14 +163,14 @@ Flow:
 Authorization: Bearer {token}
 ```
 
-There is **no public self-registration endpoint**. New users are created by an authenticated `Admin` via `POST /api/User`. In the `Development` environment only, a seed admin user is created automatically on first run:
+There is **no public self-registration endpoint**. New users are created by an authenticated `Admin` via `POST /api/User`. The first admin is created on startup from the `SeedAdmin:Email` and `SeedAdmin:Password` settings, if the database has no users. In `Development` they default to:
 
 ```
 email: admin@admin.com
 password: 123456
 ```
 
-⚠️ In any other environment no user is seeded, so the first `Admin` must be created directly in the database.
+⚠️ These values are for local development only. In any other environment set `SeedAdmin__Email` and `SeedAdmin__Password` as environment variables; without them no user is created.
 
 ---
 
@@ -230,7 +230,7 @@ Orders follow a real status workflow enforced by the domain: `Pending → Paid �
 
 # 🧪 Automated Testing
 
-The project includes **167 automated unit tests** covering the domain entities and application services (Order's state machine is the most thoroughly tested piece of the codebase).
+The project includes **167 unit tests** and **12 integration tests**. The unit tests cover the domain entities and application services (Order's state machine is the most thoroughly tested piece of the codebase).
 
 Tooling:
 
@@ -239,7 +239,7 @@ Tooling:
 - Moq
 - Coverlet
 
-Test coverage is monitored continuously by **SonarCloud**. There are currently no integration tests (no `WebApplicationFactory`/end-to-end tests).
+Test coverage is monitored continuously by **SonarCloud**. The integration tests start the real API with `WebApplicationFactory` and an in-memory SQLite database, and cover login, role-based access and order creation. SQL Server migrations are not covered.
 
 ---
 
