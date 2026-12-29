@@ -13,7 +13,6 @@
 <img src="https://img.shields.io/badge/API-REST-00ADD8?logo=swagger&logoColor=white"/>
 <img src="https://img.shields.io/badge/SQL_Server-Database-CC2927?logo=microsoftsqlserver&logoColor=white"/>
 <img src="https://img.shields.io/badge/Angular-Frontend-DD0031?logo=angular&logoColor=white"/>
-<img src="https://img.shields.io/badge/Cloud-Azure-0078D4?logo=microsoftazure&logoColor=white"/>
 
 </p>
 
@@ -48,7 +47,7 @@ O projeto demonstra diversas **boas práticas de engenharia de software**, inclu
 - Autenticação JWT com autorização baseada em papéis (roles)
 - Testes unitários automatizados
 - Pipeline de CI/CD com análise estática via SonarCloud
-- Backend containerizado com Docker e deploy automatizado no Azure
+- Backend containerizado com Docker e workflow manual para deploy no Azure
 - Uma interface administrativa completa em Angular Material consumindo a API de ponta a ponta
 
 ---
@@ -63,8 +62,7 @@ O projeto demonstra diversas **boas práticas de engenharia de software**, inclu
 - Interface administrativa em Angular (Material) com guards, interceptors e formulários reativos
 - Testes unitários automatizados
 - Monitoramento de qualidade de código (SonarCloud)
-- Pipeline CI/CD
-- Deploy em nuvem
+- Pipeline de CI, com workflow manual de deploy
 
 ---
 
@@ -135,7 +133,7 @@ Aplicação Angular 22 standalone com Angular Material, interceptors HTTP ciente
 - Docker (multi-stage) + Docker Compose (API + SQL Server)
 - GitHub Actions (CI/CD)
 - SonarCloud (análise estática + cobertura)
-- Azure Container Registry + Azure App Service
+- Azure Container Registry + Azure App Service (workflow manual, sem deploy ativo)
 
 ---
 
@@ -257,24 +255,13 @@ Build
 Execução de Testes (com cobertura)
 →
 Análise SonarCloud
-→
-Build e push da imagem Docker (Azure Container Registry)
-→
-Deploy no Azure App Service
 ```
 
 ---
 
 # ☁️ Deploy em Nuvem
 
-O backend é implantado utilizando **Azure App Service**, com a imagem do container publicada no **Azure Container Registry**.
-
-Infraestrutura:
-
-- Azure App Service
-- Azure SQL Database
-- Azure Container Registry
-- GitHub Actions
+O backend **não está publicado no momento**. O workflow `cd.yml` cria a imagem Docker, publica no **Azure Container Registry** e faz deploy no **Azure App Service**, mas só corre quando acionado manualmente e exige que os recursos Azure e os secrets do repositório existam.
 
 ---
 

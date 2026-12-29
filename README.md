@@ -13,7 +13,6 @@
 <img src="https://img.shields.io/badge/API-REST-00ADD8?logo=swagger&logoColor=white"/>
 <img src="https://img.shields.io/badge/SQL_Server-Database-CC2927?logo=microsoftsqlserver&logoColor=white"/>
 <img src="https://img.shields.io/badge/Angular-Frontend-DD0031?logo=angular&logoColor=white"/>
-<img src="https://img.shields.io/badge/Cloud-Azure-0078D4?logo=microsoftazure&logoColor=white"/>
 
 </p>
 
@@ -48,7 +47,7 @@ The project demonstrates several **software engineering best practices**, includ
 - JWT authentication with role-based authorization
 - Automated unit testing
 - CI/CD pipeline with SonarCloud static analysis
-- Dockerized backend, automated cloud deployment on Azure
+- Dockerized backend, with a manually triggered workflow for deploying to Azure
 - A full Angular Material admin UI consuming the API end-to-end
 
 ---
@@ -63,8 +62,7 @@ The project demonstrates several **software engineering best practices**, includ
 - Angular admin UI (Material) with guards, interceptors and reactive forms
 - Automated unit testing
 - Code quality monitoring (SonarCloud)
-- CI/CD pipeline
-- Cloud deployment
+- CI pipeline, with a manual deployment workflow
 
 ---
 
@@ -135,7 +133,7 @@ Angular 22 standalone app with Angular Material, JWT-aware HTTP interceptors, ro
 - Docker (multi-stage) + Docker Compose (API + SQL Server)
 - GitHub Actions (CI/CD)
 - SonarCloud (static analysis + coverage)
-- Azure Container Registry + Azure App Service
+- Azure Container Registry + Azure App Service (manual workflow, not currently deployed)
 
 ---
 
@@ -257,24 +255,13 @@ Build
 Run Tests (with coverage)
 →
 SonarCloud Analysis
-→
-Docker build + push (Azure Container Registry)
-→
-Deploy to Azure App Service
 ```
 
 ---
 
 # ☁️ Cloud Deployment
 
-The backend is deployed using **Azure App Service**, with the container image published to **Azure Container Registry**.
-
-Infrastructure:
-
-- Azure App Service
-- Azure SQL Database
-- Azure Container Registry
-- GitHub Actions
+The backend is **not currently deployed**. The `cd.yml` workflow builds the Docker image, pushes it to **Azure Container Registry** and deploys it to **Azure App Service**, but it only runs when triggered manually and needs the Azure resources and repository secrets to exist.
 
 ---
 
