@@ -13,7 +13,6 @@
 <img src="https://img.shields.io/badge/API-REST-00ADD8?logo=swagger&logoColor=white"/>
 <img src="https://img.shields.io/badge/SQL_Server-Database-CC2927?logo=microsoftsqlserver&logoColor=white"/>
 <img src="https://img.shields.io/badge/Angular-Frontend-DD0031?logo=angular&logoColor=white"/>
-<img src="https://img.shields.io/badge/Cloud-Azure-0078D4?logo=microsoftazure&logoColor=white"/>
 
 </p>
 
@@ -48,7 +47,7 @@ The project demonstrates several **software engineering best practices**, includ
 - JWT authentication with role-based authorization
 - Automated unit testing
 - CI/CD pipeline with SonarCloud static analysis
-- Dockerized backend, automated cloud deployment on Azure
+- Dockerized backend, with a manually triggered workflow for deploying to Azure
 - A full Angular Material admin UI consuming the API end-to-end
 
 ---
@@ -63,8 +62,7 @@ The project demonstrates several **software engineering best practices**, includ
 - Angular admin UI (Material) with guards, interceptors and reactive forms
 - Automated unit testing
 - Code quality monitoring (SonarCloud)
-- CI/CD pipeline
-- Cloud deployment
+- CI pipeline, with a manual deployment workflow
 
 ---
 
@@ -135,7 +133,7 @@ Angular 22 standalone app with Angular Material, JWT-aware HTTP interceptors, ro
 - Docker (multi-stage) + Docker Compose (API + SQL Server)
 - GitHub Actions (CI/CD)
 - SonarCloud (static analysis + coverage)
-- Azure Container Registry + Azure App Service
+- Azure Container Registry + Azure App Service (manual workflow, not currently deployed)
 
 ---
 
@@ -165,20 +163,20 @@ Flow:
 Authorization: Bearer {token}
 ```
 
-There is **no public self-registration endpoint**. New users are created by an authenticated `Admin` via `POST /api/User`. A seed admin user is created automatically on first run:
+There is **no public self-registration endpoint**. New users are created by an authenticated `Admin` via `POST /api/User`. The first admin is created on startup from the `SeedAdmin:Email` and `SeedAdmin:Password` settings, if the database has no users. In `Development` they default to:
 
 ```
 email: admin@admin.com
 password: 123456
 ```
 
-⚠️ Change this seed user before using this project anywhere beyond local development/portfolio purposes.
+⚠️ These values are for local development only. In any other environment set `SeedAdmin__Email` and `SeedAdmin__Password` as environment variables; without them no user is created.
 
 ---
 
 # 📡 API Endpoints
 
-Route segments match the controller name (singular). All list/detail GET endpoints are `[AllowAnonymous]`; every write operation requires a valid JWT, and most require the `Admin` role.
+Route segments match the controller name (singular). Only login and the product GET endpoints are public. Customer and order GET endpoints require a valid JWT (any role), and every write operation requires the `Admin` role.
 
 ## Auth — `/api/Auth`
 
@@ -201,8 +199,8 @@ Route segments match the controller name (singular). All list/detail GET endpoin
 | Method | Endpoint | Auth |
 |---|---|---|
 | POST | `/api/Customer` | Admin |
-| GET | `/api/Customer` | Public |
-| GET | `/api/Customer/{id}` | Public |
+| GET | `/api/Customer` | Authenticated |
+| GET | `/api/Customer/{id}` | Authenticated |
 | PUT | `/api/Customer/{id}` | Admin |
 | DELETE | `/api/Customer/{id}` | Admin |
 
@@ -221,8 +219,8 @@ Route segments match the controller name (singular). All list/detail GET endpoin
 | Method | Endpoint | Auth |
 |---|---|---|
 | POST | `/api/Order` | Admin |
-| GET | `/api/Order` | Public |
-| GET | `/api/Order/{id}` | Public |
+| GET | `/api/Order` | Authenticated |
+| GET | `/api/Order/{id}` | Authenticated |
 | PUT | `/api/Order/{id}` | Admin |
 | DELETE | `/api/Order/{id}` | Admin |
 
@@ -232,7 +230,7 @@ Orders follow a real status workflow enforced by the domain: `Pending → Paid �
 
 # 🧪 Automated Testing
 
-The project includes **167 automated unit tests** covering the domain entities and application services (Order's state machine is the most thoroughly tested piece of the codebase).
+The project includes **167 unit tests** and **12 integration tests**. The unit tests cover the domain entities and application services (Order's state machine is the most thoroughly tested piece of the codebase).
 
 Tooling:
 
@@ -241,7 +239,7 @@ Tooling:
 - Moq
 - Coverlet
 
-Test coverage is monitored continuously by **SonarCloud**. There are currently no integration tests (no `WebApplicationFactory`/end-to-end tests).
+Test coverage is monitored continuously by **SonarCloud**. The integration tests start the real API with `WebApplicationFactory` and an in-memory SQLite database, and cover login, role-based access and order creation. SQL Server migrations are not covered.
 
 ---
 
@@ -257,24 +255,13 @@ Build
 Run Tests (with coverage)
 →
 SonarCloud Analysis
-→
-Docker build + push (Azure Container Registry)
-→
-Deploy to Azure App Service
 ```
 
 ---
 
 # ☁️ Cloud Deployment
 
-The backend is deployed using **Azure App Service**, with the container image published to **Azure Container Registry**.
-
-Infrastructure:
-
-- Azure App Service
-- Azure SQL Database
-- Azure Container Registry
-- GitHub Actions
+The backend is **not currently deployed**. The `cd.yml` workflow builds the Docker image, pushes it to **Azure Container Registry** and deploys it to **Azure App Service**, but it only runs when triggered manually and needs the Azure resources and repository secrets to exist.
 
 ---
 
@@ -308,7 +295,7 @@ dotnet restore
 dotnet run --project Source/OrderManagement.API
 ```
 
-The API will be available at `http://localhost:5187` (see `Source/OrderManagement.API/Properties/launchSettings.json` for the exact ports). On startup, the API automatically applies EF Core migrations and seeds the admin user described above.
+The API will be available at `http://localhost:5187` (see `Source/OrderManagement.API/Properties/launchSettings.json` for the exact ports). On startup, the API automatically applies EF Core migrations and, in `Development`, seeds the admin user described above.
 
 ### Swagger
 

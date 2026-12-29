@@ -148,7 +148,16 @@ using (var scope = app.Services.CreateScope())
 
    context.Database.Migrate();
 
-   DatabaseSeeder.Seed(context);
+   // Os valores de desenvolvimento estão em appsettings.Development.json. Nos
+   // outros ambientes definem-se com SeedAdmin__Email e SeedAdmin__Password;
+   // sem eles, nenhum utilizador é criado.
+   DatabaseSeeder.Seed(
+      context,
+      app.Configuration["SeedAdmin:Email"],
+      app.Configuration["SeedAdmin:Password"]);
 }
 
 await app.RunAsync();
+
+// Torna Program acessível aos testes de integração (WebApplicationFactory).
+public partial class Program { }

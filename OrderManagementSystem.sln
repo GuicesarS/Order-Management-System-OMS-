@@ -19,6 +19,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared", "Shared", "{4F52FD
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderManagement.Communication", "Shared\OrderManagement.Communication\OrderManagement.Communication.csproj", "{527B449D-F5B5-47D4-82E8-F11C74892801}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderManagement.IntegrationTests", "Source\OrderManagement.IntegrationTests\OrderManagement.IntegrationTests.csproj", "{AA74A882-252A-4D38-84DF-752F490DBEC6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -101,6 +103,18 @@ Global
 		{527B449D-F5B5-47D4-82E8-F11C74892801}.Release|x64.Build.0 = Release|Any CPU
 		{527B449D-F5B5-47D4-82E8-F11C74892801}.Release|x86.ActiveCfg = Release|Any CPU
 		{527B449D-F5B5-47D4-82E8-F11C74892801}.Release|x86.Build.0 = Release|Any CPU
+		{AA74A882-252A-4D38-84DF-752F490DBEC6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AA74A882-252A-4D38-84DF-752F490DBEC6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AA74A882-252A-4D38-84DF-752F490DBEC6}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{AA74A882-252A-4D38-84DF-752F490DBEC6}.Debug|x64.Build.0 = Debug|Any CPU
+		{AA74A882-252A-4D38-84DF-752F490DBEC6}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{AA74A882-252A-4D38-84DF-752F490DBEC6}.Debug|x86.Build.0 = Debug|Any CPU
+		{AA74A882-252A-4D38-84DF-752F490DBEC6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AA74A882-252A-4D38-84DF-752F490DBEC6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AA74A882-252A-4D38-84DF-752F490DBEC6}.Release|x64.ActiveCfg = Release|Any CPU
+		{AA74A882-252A-4D38-84DF-752F490DBEC6}.Release|x64.Build.0 = Release|Any CPU
+		{AA74A882-252A-4D38-84DF-752F490DBEC6}.Release|x86.ActiveCfg = Release|Any CPU
+		{AA74A882-252A-4D38-84DF-752F490DBEC6}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -112,5 +126,6 @@ Global
 		{BFA15D54-37CA-40E3-BCAD-0A841395D263} = {B8EFCA5F-814F-285C-A8CB-F00F14650265}
 		{1EADC2E1-83B8-4820-8B0C-1A388C0C726D} = {B8EFCA5F-814F-285C-A8CB-F00F14650265}
 		{527B449D-F5B5-47D4-82E8-F11C74892801} = {4F52FD11-658E-A102-6CD3-7D7C16FFA15B}
+		{AA74A882-252A-4D38-84DF-752F490DBEC6} = {B8EFCA5F-814F-285C-A8CB-F00F14650265}
 	EndGlobalSection
 EndGlobal

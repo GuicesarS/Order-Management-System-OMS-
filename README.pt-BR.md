@@ -13,7 +13,6 @@
 <img src="https://img.shields.io/badge/API-REST-00ADD8?logo=swagger&logoColor=white"/>
 <img src="https://img.shields.io/badge/SQL_Server-Database-CC2927?logo=microsoftsqlserver&logoColor=white"/>
 <img src="https://img.shields.io/badge/Angular-Frontend-DD0031?logo=angular&logoColor=white"/>
-<img src="https://img.shields.io/badge/Cloud-Azure-0078D4?logo=microsoftazure&logoColor=white"/>
 
 </p>
 
@@ -48,7 +47,7 @@ O projeto demonstra diversas **boas práticas de engenharia de software**, inclu
 - Autenticação JWT com autorização baseada em papéis (roles)
 - Testes unitários automatizados
 - Pipeline de CI/CD com análise estática via SonarCloud
-- Backend containerizado com Docker e deploy automatizado no Azure
+- Backend containerizado com Docker e workflow manual para deploy no Azure
 - Uma interface administrativa completa em Angular Material consumindo a API de ponta a ponta
 
 ---
@@ -63,8 +62,7 @@ O projeto demonstra diversas **boas práticas de engenharia de software**, inclu
 - Interface administrativa em Angular (Material) com guards, interceptors e formulários reativos
 - Testes unitários automatizados
 - Monitoramento de qualidade de código (SonarCloud)
-- Pipeline CI/CD
-- Deploy em nuvem
+- Pipeline de CI, com workflow manual de deploy
 
 ---
 
@@ -135,7 +133,7 @@ Aplicação Angular 22 standalone com Angular Material, interceptors HTTP ciente
 - Docker (multi-stage) + Docker Compose (API + SQL Server)
 - GitHub Actions (CI/CD)
 - SonarCloud (análise estática + cobertura)
-- Azure Container Registry + Azure App Service
+- Azure Container Registry + Azure App Service (workflow manual, sem deploy ativo)
 
 ---
 
@@ -165,20 +163,20 @@ Fluxo:
 Authorization: Bearer {token}
 ```
 
-**Não existe endpoint público de autocadastro.** Novos usuários são criados por um `Admin` autenticado via `POST /api/User`. Um usuário Admin de seed é criado automaticamente na primeira execução:
+**Não existe endpoint público de autocadastro.** Novos usuários são criados por um `Admin` autenticado via `POST /api/User`. O primeiro Admin é criado na inicialização a partir das configurações `SeedAdmin:Email` e `SeedAdmin:Password`, se o banco não tiver usuários. Em `Development`, os valores padrão são:
 
 ```
 email: admin@admin.com
 senha: 123456
 ```
 
-⚠️ Troque esse usuário de seed antes de usar este projeto além de fins de portfólio/desenvolvimento local.
+⚠️ Esses valores são apenas para desenvolvimento local. Em qualquer outro ambiente, defina `SeedAdmin__Email` e `SeedAdmin__Password` como variáveis de ambiente; sem elas, nenhum usuário é criado.
 
 ---
 
 # 📡 Endpoints da API
 
-Os segmentos de rota seguem o nome do controller (no singular). Todos os GETs de listagem/detalhe são `[AllowAnonymous]`; toda operação de escrita exige um JWT válido, e a maioria exige o papel `Admin`.
+Os segmentos de rota seguem o nome do controller (no singular). Só o login e os GETs de produtos são públicos. Os GETs de clientes e pedidos exigem um JWT válido (qualquer papel), e toda operação de escrita exige o papel `Admin`.
 
 ## Auth — `/api/Auth`
 
@@ -201,8 +199,8 @@ Os segmentos de rota seguem o nome do controller (no singular). Todos os GETs de
 | Método | Endpoint | Autenticação |
 |---|---|---|
 | POST | `/api/Customer` | Admin |
-| GET | `/api/Customer` | Pública |
-| GET | `/api/Customer/{id}` | Pública |
+| GET | `/api/Customer` | Autenticado |
+| GET | `/api/Customer/{id}` | Autenticado |
 | PUT | `/api/Customer/{id}` | Admin |
 | DELETE | `/api/Customer/{id}` | Admin |
 
@@ -221,8 +219,8 @@ Os segmentos de rota seguem o nome do controller (no singular). Todos os GETs de
 | Método | Endpoint | Autenticação |
 |---|---|---|
 | POST | `/api/Order` | Admin |
-| GET | `/api/Order` | Pública |
-| GET | `/api/Order/{id}` | Pública |
+| GET | `/api/Order` | Autenticado |
+| GET | `/api/Order/{id}` | Autenticado |
 | PUT | `/api/Order/{id}` | Admin |
 | DELETE | `/api/Order/{id}` | Admin |
 
@@ -232,7 +230,7 @@ Os pedidos seguem um fluxo de status real imposto pelo domínio: `Pending → Pa
 
 # 🧪 Testes Automatizados
 
-O projeto possui **167 testes unitários automatizados**, cobrindo as entidades de domínio e os services de aplicação (a máquina de estados do `Order` é a parte mais testada do código).
+O projeto possui **167 testes unitários** e **12 testes de integração**. Os unitários cobrem as entidades de domínio e os services de aplicação (a máquina de estados do `Order` é a parte mais testada do código).
 
 Ferramentas:
 
@@ -241,7 +239,7 @@ Ferramentas:
 - Moq
 - Coverlet
 
-A cobertura de testes é monitorada continuamente pelo **SonarCloud**. Atualmente não há testes de integração (sem `WebApplicationFactory`/testes ponta a ponta).
+A cobertura de testes é monitorada continuamente pelo **SonarCloud**. Os testes de integração iniciam a API real com `WebApplicationFactory` e um banco SQLite em memória, e cobrem login, acesso por papel e criação de pedidos. As migrations do SQL Server não são cobertas.
 
 ---
 
@@ -257,24 +255,13 @@ Build
 Execução de Testes (com cobertura)
 →
 Análise SonarCloud
-→
-Build e push da imagem Docker (Azure Container Registry)
-→
-Deploy no Azure App Service
 ```
 
 ---
 
 # ☁️ Deploy em Nuvem
 
-O backend é implantado utilizando **Azure App Service**, com a imagem do container publicada no **Azure Container Registry**.
-
-Infraestrutura:
-
-- Azure App Service
-- Azure SQL Database
-- Azure Container Registry
-- GitHub Actions
+O backend **não está publicado no momento**. O workflow `cd.yml` cria a imagem Docker, publica no **Azure Container Registry** e faz deploy no **Azure App Service**, mas só corre quando acionado manualmente e exige que os recursos Azure e os secrets do repositório existam.
 
 ---
 
@@ -308,7 +295,7 @@ dotnet restore
 dotnet run --project Source/OrderManagement.API
 ```
 
-A API ficará disponível em `http://localhost:5187` (veja `Source/OrderManagement.API/Properties/launchSettings.json` para as portas exatas). Na inicialização, a API aplica as migrations do EF Core automaticamente e cria o usuário admin de seed descrito acima.
+A API ficará disponível em `http://localhost:5187` (veja `Source/OrderManagement.API/Properties/launchSettings.json` para as portas exatas). Na inicialização, a API aplica as migrations do EF Core automaticamente e, em `Development`, cria o usuário admin de seed descrito acima.
 
 ### Swagger
 

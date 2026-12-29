@@ -1,17 +1,14 @@
 name: CD Pipeline
 
+# Só manual: os recursos Azure deste projeto já não existem. Para voltar a fazer
+# deploy é preciso recriá-los e atualizar os secrets do repositório.
 on:
-  workflow_run:
-    workflows: ["CI Pipeline"]
-    branches: [main]
-    types:
-      - completed
+  workflow_dispatch:
 
 jobs:
   deploy:
     name: Build & Deploy Docker Image
     runs-on: ubuntu-latest
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
 
     steps:
     - uses: actions/checkout@v4
