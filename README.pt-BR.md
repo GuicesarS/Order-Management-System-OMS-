@@ -51,8 +51,6 @@ O projeto demonstra diversas **boas práticas de engenharia de software**, inclu
 - Backend containerizado com Docker e deploy automatizado no Azure
 - Uma interface administrativa completa em Angular Material consumindo a API de ponta a ponta
 
-> Para uma explicação técnica completa, linha a linha, de todo o sistema (arquitetura, fluxo de request, EF Core, autenticação, testes, Docker, CI/CD, limitações conhecidas), veja [`SYSTEM_AUDIT_LEARNING.md`](./SYSTEM_AUDIT_LEARNING.md).
-
 ---
 
 # ⚡ Funcionalidades
@@ -243,7 +241,7 @@ Ferramentas:
 - Moq
 - Coverlet
 
-A cobertura de testes é monitorada continuamente pelo **SonarCloud**. Atualmente não há testes de integração (sem `WebApplicationFactory`/testes ponta a ponta) — veja [`SYSTEM_AUDIT_LEARNING.md`](./SYSTEM_AUDIT_LEARNING.md) para o detalhamento completo das lacunas de cobertura.
+A cobertura de testes é monitorada continuamente pelo **SonarCloud**. Atualmente não há testes de integração (sem `WebApplicationFactory`/testes ponta a ponta).
 
 ---
 

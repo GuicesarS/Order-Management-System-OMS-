@@ -51,8 +51,6 @@ The project demonstrates several **software engineering best practices**, includ
 - Dockerized backend, automated cloud deployment on Azure
 - A full Angular Material admin UI consuming the API end-to-end
 
-> For a deep, line-by-line technical walkthrough of the whole system (architecture, request flow, EF Core, auth, tests, Docker, CI/CD, known limitations), see [`SYSTEM_AUDIT_LEARNING.md`](./SYSTEM_AUDIT_LEARNING.md).
-
 ---
 
 # ⚡ Features
@@ -243,7 +241,7 @@ Tooling:
 - Moq
 - Coverlet
 
-Test coverage is monitored continuously by **SonarCloud**. There are currently no integration tests (no `WebApplicationFactory`/end-to-end tests) — see [`SYSTEM_AUDIT_LEARNING.md`](./SYSTEM_AUDIT_LEARNING.md) for a full breakdown of test coverage gaps.
+Test coverage is monitored continuously by **SonarCloud**. There are currently no integration tests (no `WebApplicationFactory`/end-to-end tests).
 
 ---
 
