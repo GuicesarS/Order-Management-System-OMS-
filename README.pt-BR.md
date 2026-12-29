@@ -165,20 +165,20 @@ Fluxo:
 Authorization: Bearer {token}
 ```
 
-**Não existe endpoint público de autocadastro.** Novos usuários são criados por um `Admin` autenticado via `POST /api/User`. Um usuário Admin de seed é criado automaticamente na primeira execução:
+**Não existe endpoint público de autocadastro.** Novos usuários são criados por um `Admin` autenticado via `POST /api/User`. Somente no ambiente `Development`, um usuário Admin de seed é criado automaticamente na primeira execução:
 
 ```
 email: admin@admin.com
 senha: 123456
 ```
 
-⚠️ Troque esse usuário de seed antes de usar este projeto além de fins de portfólio/desenvolvimento local.
+⚠️ Em qualquer outro ambiente nenhum usuário é criado, então o primeiro `Admin` precisa ser criado diretamente no banco.
 
 ---
 
 # 📡 Endpoints da API
 
-Os segmentos de rota seguem o nome do controller (no singular). Todos os GETs de listagem/detalhe são `[AllowAnonymous]`; toda operação de escrita exige um JWT válido, e a maioria exige o papel `Admin`.
+Os segmentos de rota seguem o nome do controller (no singular). Só o login e os GETs de produtos são públicos. Os GETs de clientes e pedidos exigem um JWT válido (qualquer papel), e toda operação de escrita exige o papel `Admin`.
 
 ## Auth — `/api/Auth`
 
@@ -201,8 +201,8 @@ Os segmentos de rota seguem o nome do controller (no singular). Todos os GETs de
 | Método | Endpoint | Autenticação |
 |---|---|---|
 | POST | `/api/Customer` | Admin |
-| GET | `/api/Customer` | Pública |
-| GET | `/api/Customer/{id}` | Pública |
+| GET | `/api/Customer` | Autenticado |
+| GET | `/api/Customer/{id}` | Autenticado |
 | PUT | `/api/Customer/{id}` | Admin |
 | DELETE | `/api/Customer/{id}` | Admin |
 
@@ -221,8 +221,8 @@ Os segmentos de rota seguem o nome do controller (no singular). Todos os GETs de
 | Método | Endpoint | Autenticação |
 |---|---|---|
 | POST | `/api/Order` | Admin |
-| GET | `/api/Order` | Pública |
-| GET | `/api/Order/{id}` | Pública |
+| GET | `/api/Order` | Autenticado |
+| GET | `/api/Order/{id}` | Autenticado |
 | PUT | `/api/Order/{id}` | Admin |
 | DELETE | `/api/Order/{id}` | Admin |
 
@@ -308,7 +308,7 @@ dotnet restore
 dotnet run --project Source/OrderManagement.API
 ```
 
-A API ficará disponível em `http://localhost:5187` (veja `Source/OrderManagement.API/Properties/launchSettings.json` para as portas exatas). Na inicialização, a API aplica as migrations do EF Core automaticamente e cria o usuário admin de seed descrito acima.
+A API ficará disponível em `http://localhost:5187` (veja `Source/OrderManagement.API/Properties/launchSettings.json` para as portas exatas). Na inicialização, a API aplica as migrations do EF Core automaticamente e, em `Development`, cria o usuário admin de seed descrito acima.
 
 ### Swagger
 

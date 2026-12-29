@@ -165,20 +165,20 @@ Flow:
 Authorization: Bearer {token}
 ```
 
-There is **no public self-registration endpoint**. New users are created by an authenticated `Admin` via `POST /api/User`. A seed admin user is created automatically on first run:
+There is **no public self-registration endpoint**. New users are created by an authenticated `Admin` via `POST /api/User`. In the `Development` environment only, a seed admin user is created automatically on first run:
 
 ```
 email: admin@admin.com
 password: 123456
 ```
 
-⚠️ Change this seed user before using this project anywhere beyond local development/portfolio purposes.
+⚠️ In any other environment no user is seeded, so the first `Admin` must be created directly in the database.
 
 ---
 
 # 📡 API Endpoints
 
-Route segments match the controller name (singular). All list/detail GET endpoints are `[AllowAnonymous]`; every write operation requires a valid JWT, and most require the `Admin` role.
+Route segments match the controller name (singular). Only login and the product GET endpoints are public. Customer and order GET endpoints require a valid JWT (any role), and every write operation requires the `Admin` role.
 
 ## Auth — `/api/Auth`
 
@@ -201,8 +201,8 @@ Route segments match the controller name (singular). All list/detail GET endpoin
 | Method | Endpoint | Auth |
 |---|---|---|
 | POST | `/api/Customer` | Admin |
-| GET | `/api/Customer` | Public |
-| GET | `/api/Customer/{id}` | Public |
+| GET | `/api/Customer` | Authenticated |
+| GET | `/api/Customer/{id}` | Authenticated |
 | PUT | `/api/Customer/{id}` | Admin |
 | DELETE | `/api/Customer/{id}` | Admin |
 
@@ -221,8 +221,8 @@ Route segments match the controller name (singular). All list/detail GET endpoin
 | Method | Endpoint | Auth |
 |---|---|---|
 | POST | `/api/Order` | Admin |
-| GET | `/api/Order` | Public |
-| GET | `/api/Order/{id}` | Public |
+| GET | `/api/Order` | Authenticated |
+| GET | `/api/Order/{id}` | Authenticated |
 | PUT | `/api/Order/{id}` | Admin |
 | DELETE | `/api/Order/{id}` | Admin |
 
@@ -308,7 +308,7 @@ dotnet restore
 dotnet run --project Source/OrderManagement.API
 ```
 
-The API will be available at `http://localhost:5187` (see `Source/OrderManagement.API/Properties/launchSettings.json` for the exact ports). On startup, the API automatically applies EF Core migrations and seeds the admin user described above.
+The API will be available at `http://localhost:5187` (see `Source/OrderManagement.API/Properties/launchSettings.json` for the exact ports). On startup, the API automatically applies EF Core migrations and, in `Development`, seeds the admin user described above.
 
 ### Swagger
 

@@ -148,7 +148,11 @@ using (var scope = app.Services.CreateScope())
 
    context.Database.Migrate();
 
-   DatabaseSeeder.Seed(context);
+   // O admin de seed tem credenciais públicas (estão no README), por isso só
+   // pode existir em Development. Noutros ambientes, o primeiro Admin tem de
+   // ser criado fora da aplicação.
+   if (app.Environment.IsDevelopment())
+      DatabaseSeeder.Seed(context);
 }
 
 await app.RunAsync();
